@@ -5,29 +5,78 @@
 #include <string>
 using namespace std;
 
-class Guest {
+class Node
+{
+public:
+    Guest data;
+    Node* next;
+
+    Node(Guest g)
+    {
+        data = g;
+        next = nullptr;
+    }
+};
+
+
+// 2. كلاس القائمة المرتبطة (Linked List)
+class GuestList
+{
 private:
-    int ID;
-    string Name;
-    string Phone;
+    Node* head;
 
 public:
-    Guest(int id = 0, string name = "", string phone = "") {
-        ID = id;
-        Name = name;
-        Phone = phone;
+    GuestList()
+    {
+        head = nullptr;
     }
-    
-    int getID() const { return ID; }
-    string getName() const { return Name; }
-    string getPhone() const { return Phone; }
 
-    void setID(int id) { ID = id; }
-    void setName(string name) { Name = name; }
-    void setPhone(string phone) { Phone = phone; }
+    // دالة الإضافة (Insert)
+    void insert(Guest g)
+    {
+        Node* newNode = new Node(g);
+        if (head == nullptr)
+        {
+            head = newNode;
+        }
+        else
+        {
+            Node* temp = head;
+            while (temp->next != nullptr)
+            {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+    }
 
-    void print() const {
-        cout << "Guest ID: " << ID << " | Name: " << Name << " | Phone: " << Phone << endl; 
+    // دالة العرض (Display)
+    void display() const
+    {
+        Node* temp = head;
+        if (temp == nullptr)
+        {
+            cout << "The list is empty." << endl;
+            return;
+        }
+
+        while (temp != nullptr)
+        {
+            temp->data.print();
+            temp = temp->next;
+        }
+    }
+
+    // Destructor لتنظيف الذاكرة ومنع الـ Memory Leak
+    ~GuestList()
+    {
+        Node* current = head;
+        while (current != nullptr)
+        {
+            Node* nextNode = current->next;
+            delete current;
+            current = nextNode;
+        }
     }
 };
 
