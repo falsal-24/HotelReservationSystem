@@ -1,33 +1,83 @@
-#ifndef Room_h
-#define Room_h
+#ifndef RoomList_h
+#define RoomList_h
 
 #include <iostream>
 #include <string>
+#include "Room.h" // تأكد أن ملف Room.h موجود في نفس المجلد
 using namespace std;
 
-class Room {
+// 1. كلاس العقدة (Node) الخاص بالـ Room
+class RoomNode
+{
+public:
+    Room data;
+    RoomNode* next;
+
+    RoomNode(Room r)
+    {
+        data = r;
+        next = nullptr;
+    }
+};
+
+// 2. كلاس القائمة المرتبطة (Linked List)
+class RoomList
+{
 private:
-    int roomNo;
-    string type;
-    double price;
+    RoomNode* head;
 
 public:
-    Room(int no = 0, string t = "", double p = 0.0) {
-        roomNo = no;
-        type = t;
-        price = p;
+    RoomList()
+    {
+        head = nullptr;
     }
 
-    int getRoomNo() const { return roomNo; }
-    string getType() const { return type; }
-    double getPrice() const { return price; }
-    
-    void setRoomNo(int no) { roomNo = no; }
-    void setType(string t) { type = t; }
-    void setPrice(double p) { price = p; }
+    // إضافة غرفة جديدة للقائمة
+    void insert(Room r)
+    {
+        RoomNode* newNode = new RoomNode(r);
+        if (head == nullptr)
+        {
+            head = newNode;
+        }
+        else
+        {
+            RoomNode* temp = head;
+            while (temp->next != nullptr)
+            {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+    }
 
-    void print() const {
-        cout << "Room No: " << roomNo << " | Type: " << type << " | Price: " << price << " SAR";
+    // عرض جميع الغرف
+    void display() const
+    {
+        RoomNode* temp = head;
+        if (temp == nullptr)
+        {
+            cout << "The room list is empty." << endl;
+            return;
+        }
+
+        while (temp != nullptr)
+        {
+            temp->data.print();
+            temp = temp->next;
+        }
+    }
+
+    // Destructor لتنظيف الذاكرة
+    ~RoomList()
+    {
+        RoomNode* current = head;
+        while (current != nullptr)
+        {
+            RoomNode* nextNode = current->next;
+            delete current;
+            current = nextNode;
+        }
     }
 };
 
