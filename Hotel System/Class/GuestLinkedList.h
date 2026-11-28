@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include "Guest.h"
 using namespace std;
 
 class Node
