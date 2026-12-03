@@ -1,98 +1,121 @@
-#ifndef hotel_h
-#define hotel_h
+#ifndef HotelList_h
+#define HotelList_h
 
 #include <iostream>
 #include <string>
-#include "Reservation.h"
+#include "Hotel.h"
 using namespace std;
 
-class ReservationNode {
+class HotelNode
+{
 public:
-    Reservation reservation;
-    ReservationNode* next;
+    Hotel data;
+    HotelNode* next;
 
-    ReservationNode(const Reservation& ndres, ReservationNode* ndnxt = nullptr) {
-        reservation = ndres;
-        next = ndnxt;
+    HotelNode(Hotel h)
+    {
+        data = h;
+        next = nullptr;
     }
 };
 
-class Hotel {
+class HotelList
+{
 private:
-    int ID; 
-    int Stars;
-    string Name;
-    string City;
-    ReservationNode* ReservationList;
+    HotelNode* head;
 
 public:
-    Hotel(int id = 0, int stars = 0, string name = "", string city = "", ReservationNode* reslist = nullptr) {
-        ID = id;
-        Name = name;
-        City = city;
-        Stars = stars;
-        ReservationList = reslist;
+    HotelList()
+    {
+        head = nullptr;
     }
-    
-    int getID() const { return ID; }
-    string getName() const { return Name; }
-    string getCity() const { return City; }
-    int getStars() const { return Stars; }
-    ReservationNode* getReservationList() const { return ReservationList; }
 
-    void setID(int id) { ID = id; }
-    void setName(string name) { Name = name; }
-    void setCity(string city) { City = city; }
-    void setStars(int stars) { Stars = stars; }
-    
-    void addReservation(const Reservation& r) {
-        ReservationNode* n = new ReservationNode(r);
-        if (ReservationList == nullptr) {
-            ReservationList = n;
-        } else {
-            ReservationNode* c = ReservationList;
-            while (c->next != nullptr) {
-                c = c->next;
+    void insert(Hotel h)
+    {
+        HotelNode* newNode = new HotelNode(h);
+        if (head == nullptr)
+        {
+            head = newNode;
+        }
+        else
+        {
+            HotelNode* temp = head;
+            while (temp->next != nullptr)
+            {
+                temp = temp->next;
             }
-            c->next = n;
+            temp->next = newNode;
         }
     }
 
-    void print() const {
-        cout << "Hotel ID: " << ID
-            << " | Name: " << Name
-            << " | City: " << City
-            << " | Stars: " << Stars << endl;
-    }
-
-    void displayProfile() const {
-        int count = 0;
-        ReservationNode* temp = ReservationList;
-        while (temp != nullptr) {
-            count++;
+    Hotel* find(int id)
+    {
+        HotelNode* temp = head;
+        while (temp != nullptr)
+        {
+            if (temp->data.getID() == id)
+            {
+                return &(temp->data);
+            }
             temp = temp->next;
         }
+        return nullptr;
+    }
 
-        cout << "--------------------------------" << endl;
-        cout << "        HOTEL PROFILE         " << endl;
-        cout << "--------------------------------" << endl;
-        cout << "ID    : " << ID << endl;
-        cout << "Name  : " << Name << endl;
-        cout << "City  : " << City << endl;
-        cout << "Stars : " << Stars << endl;
-        cout << "------------------------------" << endl;
-        cout << "Reservations (" << count << "):" << endl;
-        if (ReservationList == nullptr) {
-            cout << "  No reservations yet." << endl;
-        } else {
-            ReservationNode* curr = ReservationList;
-            while (curr != nullptr) {
-                curr->reservation.print();
-                cout << endl;
-                curr = curr->next;
-            }
+    bool remove(int id)
+    {
+        HotelNode* temp = head;
+        if (temp == nullptr)
+        {
+            return false;
         }
-        cout << "--------------------------------" << endl;
+
+        if (temp->data.getID() == id)
+        {
+            head = temp->next;
+            delete temp;
+            return true;
+        }
+
+        while (temp->next != nullptr)
+        {
+            if (temp->next->data.getID() == id)
+            {
+                HotelNode* toDelete = temp->next;
+                temp->next = toDelete->next;
+                delete toDelete;
+                return true;
+            }
+            temp = temp->next;
+        }
+        return false;
+    }
+
+    void display() const
+    {
+        HotelNode* temp = head;
+        if (temp == nullptr)
+        {
+            cout << "The list is empty." << endl;
+            return;
+        }
+
+        while (temp != nullptr)
+        {
+            temp->data.print();
+            temp = temp->next;
+        }
+    }
+
+    ~HotelList()
+    {
+        HotelNode* current = head;
+        while (current != nullptr)
+        {
+            HotelNode* nextNode = current->next;
+            delete current;
+            current = nextNode;
+        }
     }
 };
 
