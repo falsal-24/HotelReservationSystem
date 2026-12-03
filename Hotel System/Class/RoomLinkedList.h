@@ -25,6 +25,13 @@ private:
     RoomListNode* head;
 
 public:
+    Room* getFirst()
+    {
+        if (head == nullptr)
+        return nullptr;
+        return &head->data;
+    }
+
     RoomList()
     {
         head = nullptr;
