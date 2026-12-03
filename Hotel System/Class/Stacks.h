@@ -218,7 +218,7 @@ public:
     {
         while (head != nullptr)
         {
-            HotelNode* temp = head;
+            StaHotelNode* temp = head;
             head = head->next;
             delete temp;
         }
@@ -289,7 +289,7 @@ public:
     {
         while (head != nullptr)
         {
-            ReservatioNode* temp = head;
+            StaReservatioNode* temp = head;
             head = head->next;
             delete temp;
         }
