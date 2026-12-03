@@ -12,9 +12,9 @@
 using namespace std;
 
 void title(const string& t) {
-    cout << "\n------------------------------------------ << endl;
+    cout << "\n------------------------------------------" << endl;
     cout << t << endl;
-    cout << "------------------------------------------" << endl;
+    cout << "------------------------------------------" << endl;}
 
 int main() {
     // 1) الكلاسات الأساسية (Guest, Room, Reservation, Hotel)
