@@ -7,43 +7,45 @@
 
 
 using namespace std;
+// Represents a node that stores guest data and points to the next node.
+class GuestNode
+{
+public:
+    Guest data;
+    GuestNode* next;
+
+    GuestNode(Guest g) // Initializes a new node with guest data
+    {
+        data = g;
+        next = nullptr;
+    }
+};
+// Implements a Stack data structure for storing guests.
 class GuestStack
 {
 private:
-    class Node
-    {
-    public:
-        Guest data;
-        Node* next;
 
-        Node(Guest g)
-        {
-            data = g;
-            next = nullptr;
-        }
-    };
-
-    Node* head;
+    GuestNode* head;
 
 public:
-    GuestStack()
+    GuestStack()// Initializes an empty stack.
     {
         head = nullptr;
     }
 
-    bool IsEmpty()
+    bool IsEmpty()// Checks whether the stack is empty.
     {
         return head == nullptr;
     }
 
-    void Push(Guest g)
+    void Push(Guest g)// Adds a new guest to the top of the stack.
     {
-        Node* newNode = new Node(g);
+        GuestNode* newNode = new GuestNode(g);
         newNode->next = head;
         head = newNode;
     }
 
-    void Pop()
+    void Pop()// Removes the guest at the top of the stack.
     {
         if (head == nullptr)
         {
@@ -51,12 +53,12 @@ public:
             return;
         }
 
-        Node* temp = head;
+        GuestNode* temp = head;
         head = head->next;
         delete temp;
     }
 
-    Guest* Top()
+    Guest* Top()// Returns the guest at the top.
     {
         if (head == nullptr)
         {
@@ -67,54 +69,54 @@ public:
         return &head->data;
     }
 
-    ~GuestStack()
+    ~GuestStack()// Releases the memory used by the remaining nodes.
     {
         while (head != nullptr)
         {
-            Node* temp = head;
+            GuestNode* temp = head;
             head = head->next;
             delete temp;
         }
     }
 };
+class RoomNode// Represents a node that stores room data and points to the next node.
+{
+public:
+    Room data;
+    RoomNode* next;
 
-class RoomStack
+    RoomNode(Room r)  // Initializes a new node with room data.
+    {
+        data = r;
+        next = nullptr;
+    }
+};
+
+
+class RoomStack// Implements a Stack data structure for storing rooms.
 {
 private:
-    class Node
-    {
-    public:
-        Room data;
-        Node* next;
-
-        Node(Room r)
-        {
-            data = r;
-            next = nullptr;
-        }
-    };
-
-    Node* head;
+    RoomNode* head;
 
 public:
-    RoomStack()
+    RoomStack()// Initializes an empty stack.
     {
         head = nullptr;
     }
 
-    bool IsEmpty()
+    bool IsEmpty()// Checks whether the stack is empty.
     {
         return head == nullptr;
     }
 
-    void Push(Room r)
+    void Push(Room r)// Adds a new room to the top of the stack
     {
-        Node* newNode = new Node(r);
+        RoomNode* newNode = new RoomNode(r);
         newNode->next = head;
         head = newNode;
     }
 
-    void Pop()
+    void Pop()// Removes the room at the top of the stack.
     {
         if (head == nullptr)
         {
@@ -122,12 +124,12 @@ public:
             return;
         }
 
-        Node* temp = head;
+        RoomNode* temp = head;
         head = head->next;
         delete temp;
     }
 
-    Room* Top()
+    Room* Top()// Returns the room at the top 
     {
         if (head == nullptr)
         {
@@ -142,50 +144,51 @@ public:
     {
         while (head != nullptr)
         {
-            Node* temp = head;
+            RoomNode* temp = head;
             head = head->next;
             delete temp;
         }
     }
 };
 
+// Represents a node that stores hotel data and points to the next node.
+class HotelNode
+{
+public:
+    Hotel data;
+    HotelNode* next;
+
+    HotelNode(Hotel h)// Initializes a new node with hotel data
+    {
+        data = h;
+        next = nullptr;
+    }
+};
+
+// Implements a Stack data structure for storing hotels.
 class HotelStack
 {
 private:
-    class Node
-    {
-    public:
-        Hotel data;
-        Node* next;
-
-        Node(Hotel h)
-        {
-            data = h;
-            next = nullptr;
-        }
-    };
-
-    Node* head;
-
+    HotelNode* head;
 public:
-    HotelStack()
+    HotelStack()// Initializes an empty stack.
     {
         head = nullptr;
     }
 
-    bool IsEmpty()
+    bool IsEmpty() // Checks whether the stack is empty.
     {
         return head == nullptr;
     }
 
-    void Push(Hotel h)
+    void Push(Hotel h)     // Adds a new hotel to the top of the stack.
     {
-        Node* newNode = new Node(h);
+        HotelNode* newNode = new HotelNode(h);
         newNode->next = head;
         head = newNode;
     }
 
-    void Pop()
+    void Pop() // Removes the hotel at the top of the stack.
     {
         if (head == nullptr)
         {
@@ -193,12 +196,12 @@ public:
             return;
         }
 
-        Node* temp = head;
+        HotelNode* temp = head;
         head = head->next;
         delete temp;
     }
 
-    Hotel* Top()
+    Hotel* Top()// Returns the hotel at the top 
     {
         if (head == nullptr)
         {
@@ -209,54 +212,54 @@ public:
         return &head->data;
     }
 
-    ~HotelStack()
+    ~HotelStack()// Releases the memory used by the remaining nodes.
     {
         while (head != nullptr)
         {
-            Node* temp = head;
+            HotelNode* temp = head;
             head = head->next;
             delete temp;
         }
     }
 };
 
-class ReservationStack
+class ReservatioNode// Represents a node that stores reservation data and points to the next node.
+{
+public:
+    Reservation data;
+    ReservatioNode* next;
+
+    ReservatioNode(Reservation r)
+    {
+        data = r;
+        next = nullptr;
+    }
+};
+class ReservationStack// Implements a Stack data structure for storing reservations
 {
 private:
-    class Node
-    {
-    public:
-        Reservation data;
-        Node* next;
 
-        Node(Reservation r)
-        {
-            data = r;
-            next = nullptr;
-        }
-    };
-
-    Node* head;
+    ReservatioNode* head;
 
 public:
-    ReservationStack()
+    ReservationStack()// Initializes an empty stack.
     {
         head = nullptr;
     }
 
-    bool IsEmpty()
+    bool IsEmpty()// Checks whether the stack is empty.
     {
         return head == nullptr;
     }
 
-    void Push(Reservation r)
+    void Push(Reservation r)// Adds a new reservation to the top of the stack.
     {
-        Node* newNode = new Node(r);
+        ReservatioNode* newNode = new ReservatioNode(r);
         newNode->next = head;
         head = newNode;
     }
 
-    void Pop()
+    void Pop()// Removes the reservation at the top of the stack.
     {
         if (head == nullptr)
         {
@@ -264,12 +267,12 @@ public:
             return;
         }
 
-        Node* temp = head;
+        ReservatioNode* temp = head;
         head = head->next;
         delete temp;
     }
 
-    Reservation* Top()
+    Reservation* Top()// Returns the reservation at the top 
     {
         if (head == nullptr)
         {
@@ -284,7 +287,7 @@ public:
     {
         while (head != nullptr)
         {
-            Node* temp = head;
+            ReservatioNode* temp = head;
             head = head->next;
             delete temp;
         }
