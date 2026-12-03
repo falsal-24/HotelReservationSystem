@@ -1,9 +1,9 @@
 #pragma once
 #include <iostream>
-#include "../../Guest.h"
-#include "../../Room.h"
-#include "../../Hotel.h"
-#include "../../Reservation.h"
+#include "Guest.h"
+#include "Room.h"
+#include "Hotel.h"
+#include "Reservation.h"
 
 
 using namespace std;
