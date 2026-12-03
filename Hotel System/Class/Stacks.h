@@ -8,13 +8,13 @@
 
 using namespace std;
 // Represents a node that stores guest data and points to the next node.
-class GuestNode
+class StaGuestNode
 {
 public:
     Guest data;
     GuestNode* next;
 
-    GuestNode(Guest g) // Initializes a new node with guest data
+    StaGuestNode(Guest g) // Initializes a new node with guest data
     {
         data = g;
         next = nullptr;
@@ -79,13 +79,13 @@ public:
         }
     }
 };
-class RoomNode// Represents a node that stores room data and points to the next node.
+class StaRoomNode// Represents a node that stores room data and points to the next node.
 {
 public:
     Room data;
     RoomNode* next;
 
-    RoomNode(Room r)  // Initializes a new node with room data.
+    StaRoomNode(Room r)  // Initializes a new node with room data.
     {
         data = r;
         next = nullptr;
@@ -152,13 +152,13 @@ public:
 };
 
 // Represents a node that stores hotel data and points to the next node.
-class HotelNode
+class StaHotelNode
 {
 public:
     Hotel data;
     HotelNode* next;
 
-    HotelNode(Hotel h)// Initializes a new node with hotel data
+    StaHotelNode(Hotel h)// Initializes a new node with hotel data
     {
         data = h;
         next = nullptr;
@@ -223,13 +223,13 @@ public:
     }
 };
 
-class ReservatioNode// Represents a node that stores reservation data and points to the next node.
+class StaReservatioNode// Represents a node that stores reservation data and points to the next node.
 {
 public:
     Reservation data;
     ReservatioNode* next;
 
-    ReservatioNode(Reservation r)
+    StaReservatioNode(Reservation r)
     {
         data = r;
         next = nullptr;
