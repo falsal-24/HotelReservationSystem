@@ -25,6 +25,12 @@ private:
     HotelNode* head;
 
 public:
+    Hotel* getFirst()
+    {
+        if (head == nullptr)
+            return nullptr;
+        return &head->data;
+    }
     HotelList()
     {
         head = nullptr;
