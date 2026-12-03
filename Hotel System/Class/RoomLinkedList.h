@@ -3,28 +3,26 @@
 
 #include <iostream>
 #include <string>
-#include "Room.h" // تأكد أن ملف Room.h موجود في نفس المجلد
+#include "Room.h"
 using namespace std;
 
-// 1. كلاس العقدة (Node) الخاص بالـ Room
-class RoomNode
+class RoomListNode
 {
 public:
     Room data;
-    RoomNode* next;
+    RoomListNode* next;
 
-    RoomNode(Room r)
+    RoomListNode(Room r)
     {
         data = r;
         next = nullptr;
     }
 };
 
-// 2. كلاس القائمة المرتبطة (Linked List)
 class RoomList
 {
 private:
-    RoomNode* head;
+    RoomListNode* head;
 
 public:
     RoomList()
@@ -32,17 +30,16 @@ public:
         head = nullptr;
     }
 
-    // إضافة غرفة جديدة للقائمة
     void insert(Room r)
     {
-        RoomNode* newNode = new RoomNode(r);
+        RoomListNode* newNode = new RoomListNode(r);
         if (head == nullptr)
         {
             head = newNode;
         }
         else
         {
-            RoomNode* temp = head;
+            RoomListNode* temp = head;
             while (temp->next != nullptr)
             {
                 temp = temp->next;
@@ -51,10 +48,52 @@ public:
         }
     }
 
-    // عرض جميع الغرف
+    Room* find(int no)
+    {
+        RoomListNode* temp = head;
+        while (temp != nullptr)
+        {
+            if (temp->data.getRoomNo() == no)
+            {
+                return &(temp->data);
+            }
+            temp = temp->next;
+        }
+        return nullptr;
+    }
+
+    bool remove(int no)
+    {
+        RoomListNode* temp = head;
+        if (temp == nullptr)
+        {
+            return false;
+        }
+
+        if (temp->data.getRoomNo() == no)
+        {
+            head = temp->next;
+            delete temp;
+            return true;
+        }
+
+        while (temp->next != nullptr)
+        {
+            if (temp->next->data.getRoomNo() == no)
+            {
+                RoomListNode* toDelete = temp->next;
+                temp->next = toDelete->next;
+                delete toDelete;
+                return true;
+            }
+            temp = temp->next;
+        }
+        return false;
+    }
+
     void display() const
     {
-        RoomNode* temp = head;
+        RoomListNode* temp = head;
         if (temp == nullptr)
         {
             cout << "The room list is empty." << endl;
@@ -68,13 +107,12 @@ public:
         }
     }
 
-    // Destructor لتنظيف الذاكرة
     ~RoomList()
     {
-        RoomNode* current = head;
+        RoomListNode* current = head;
         while (current != nullptr)
         {
-            RoomNode* nextNode = current->next;
+            RoomListNode* nextNode = current->next;
             delete current;
             current = nextNode;
         }
