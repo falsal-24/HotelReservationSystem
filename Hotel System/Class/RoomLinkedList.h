@@ -26,7 +26,8 @@ private:
 
 public:
     Room* getFirst()
-    {
+    {     
+        // (nullptr) اضفت هذي الفنكشن ترجع أول عنصر في القائمة ، وإذا كانت فارغة ترجع
         if (head == nullptr)
         return nullptr;
         return &head->data;
