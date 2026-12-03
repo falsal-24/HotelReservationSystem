@@ -1,4 +1,6 @@
-#pragma once
+#ifndef Stacks_h
+#define Stacks_h
+
 #include <iostream>
 #include "Guest.h"
 #include "Room.h"
@@ -293,3 +295,4 @@ public:
         }
     }
 };
+#endif
