@@ -12,7 +12,7 @@ class StaGuestNode
 {
 public:
     Guest data;
-    GuestNode* next;
+    StaGuestNode* next;
 
     StaGuestNode(Guest g) // Initializes a new node with guest data
     {
@@ -25,7 +25,7 @@ class GuestStack
 {
 private:
 
-    GuestNode* head;
+    StaGuestNode* head;
 
 public:
     GuestStack()// Initializes an empty stack.
@@ -40,7 +40,7 @@ public:
 
     void Push(Guest g)// Adds a new guest to the top of the stack.
     {
-        GuestNode* newNode = new GuestNode(g);
+        StaGuestNode* newNode = new StaGuestNode(g);
         newNode->next = head;
         head = newNode;
     }
@@ -53,7 +53,7 @@ public:
             return;
         }
 
-        GuestNode* temp = head;
+        StaGuestNode* temp = head;
         head = head->next;
         delete temp;
     }
@@ -73,7 +73,7 @@ public:
     {
         while (head != nullptr)
         {
-            GuestNode* temp = head;
+            StaGuestNode* temp = head;
             head = head->next;
             delete temp;
         }
@@ -83,7 +83,7 @@ class StaRoomNode// Represents a node that stores room data and points to the ne
 {
 public:
     Room data;
-    RoomNode* next;
+    StaRoomNode* next;
 
     StaRoomNode(Room r)  // Initializes a new node with room data.
     {
@@ -96,7 +96,7 @@ public:
 class RoomStack// Implements a Stack data structure for storing rooms.
 {
 private:
-    RoomNode* head;
+    StaRoomNode* head;
 
 public:
     RoomStack()// Initializes an empty stack.
@@ -111,7 +111,7 @@ public:
 
     void Push(Room r)// Adds a new room to the top of the stack
     {
-        RoomNode* newNode = new RoomNode(r);
+        StaRoomNode* newNode = new StaRoomNode(r);
         newNode->next = head;
         head = newNode;
     }
@@ -124,7 +124,7 @@ public:
             return;
         }
 
-        RoomNode* temp = head;
+        StaRoomNode* temp = head;
         head = head->next;
         delete temp;
     }
@@ -144,7 +144,7 @@ public:
     {
         while (head != nullptr)
         {
-            RoomNode* temp = head;
+            StaRoomNode* temp = head;
             head = head->next;
             delete temp;
         }
@@ -156,7 +156,7 @@ class StaHotelNode
 {
 public:
     Hotel data;
-    HotelNode* next;
+    StaHotelNode* next;
 
     StaHotelNode(Hotel h)// Initializes a new node with hotel data
     {
@@ -169,7 +169,7 @@ public:
 class HotelStack
 {
 private:
-    HotelNode* head;
+    StaHotelNode* head;
 public:
     HotelStack()// Initializes an empty stack.
     {
@@ -183,7 +183,7 @@ public:
 
     void Push(Hotel h)     // Adds a new hotel to the top of the stack.
     {
-        HotelNode* newNode = new HotelNode(h);
+        StaHotelNode* newNode = new StaHotelNode(h);
         newNode->next = head;
         head = newNode;
     }
@@ -196,7 +196,7 @@ public:
             return;
         }
 
-        HotelNode* temp = head;
+        StaHotelNode* temp = head;
         head = head->next;
         delete temp;
     }
@@ -227,7 +227,7 @@ class StaReservatioNode// Represents a node that stores reservation data and poi
 {
 public:
     Reservation data;
-    ReservatioNode* next;
+    StaReservatioNode* next;
 
     StaReservatioNode(Reservation r)
     {
@@ -239,7 +239,7 @@ class ReservationStack// Implements a Stack data structure for storing reservati
 {
 private:
 
-    ReservatioNode* head;
+    StaReservatioNode* head;
 
 public:
     ReservationStack()// Initializes an empty stack.
@@ -254,7 +254,7 @@ public:
 
     void Push(Reservation r)// Adds a new reservation to the top of the stack.
     {
-        ReservatioNode* newNode = new ReservatioNode(r);
+        StaReservatioNode* newNode = new StaReservatioNode(r);
         newNode->next = head;
         head = newNode;
     }
@@ -267,7 +267,7 @@ public:
             return;
         }
 
-        ReservatioNode* temp = head;
+        StaReservatioNode* temp = head;
         head = head->next;
         delete temp;
     }
