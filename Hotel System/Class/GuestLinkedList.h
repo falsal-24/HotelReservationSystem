@@ -25,6 +25,12 @@ private:
     Node* head;
 
 public:
+    Guest* getFirst()
+    {
+        if (head == nullptr)
+            return nullptr;
+        return &head->data;
+    }
     GuestList()
     {
         head = nullptr;
