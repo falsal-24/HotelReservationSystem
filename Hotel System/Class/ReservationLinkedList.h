@@ -24,6 +24,12 @@ private:
     ReservationListNode* head;
 
 public:
+    Reservation* getFirst()
+    {
+        if (head == nullptr)
+            return nullptr;
+        return &head->data;
+    }
     ReservationList()
     {
         head = nullptr;
