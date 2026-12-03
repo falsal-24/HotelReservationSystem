@@ -6,7 +6,7 @@
 #include "Guest.h"
 using namespace std;
 
-/*class Node
+class Node
 {
 public:
     Guest data;
@@ -17,7 +17,7 @@ public:
         data = g;
         next = nullptr;
     }
-};*/
+};
 
 
 // 2. كلاس القائمة المرتبطة (Linked List)
