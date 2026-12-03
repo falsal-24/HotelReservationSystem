@@ -1,6 +1,5 @@
 #ifndef ReservationList_h
 #define ReservationList_h
-
 #include <iostream>
 #include <string>
 #include "Reservation.h"
@@ -91,9 +90,43 @@ public:
         return false;
     }
 
+    bool modify(int no, Reservation r)
+    {
+        Reservation* temp = find(no);
+        if (temp == nullptr)
+        {
+            return false;
+        }
+        *temp = r;
+        return true;
+    }
+
     void display() const
     {
         ReservationListNode* temp = head;
         if (temp == nullptr)
         {
-            cout << "The list is empty." << endl
+            cout << "The list is empty." << endl;
+            return;
+        }
+
+        while (temp != nullptr)
+        {
+            temp->data.print();
+            temp = temp->next;
+        }
+    }
+
+    ~ReservationList()
+    {
+        ReservationListNode* current = head;
+        while (current != nullptr)
+        {
+            ReservationListNode* nextNode = current->next;
+            delete current;
+            current = nextNode;
+        }
+    }
+};
+
+#endif
