@@ -1,5 +1,5 @@
-#ifndef Guest_h
-#define Guest_h
+#ifndef GuestList_h
+#define GuestList_h
 
 #include <iostream>
 #include <string>
@@ -19,8 +19,6 @@ public:
     }
 };
 
-
-// 2. كلاس القائمة المرتبطة (Linked List)
 class GuestList
 {
 private:
@@ -32,7 +30,6 @@ public:
         head = nullptr;
     }
 
-    // دالة الإضافة (Insert)
     void insert(Guest g)
     {
         Node* newNode = new Node(g);
@@ -51,7 +48,49 @@ public:
         }
     }
 
-    // دالة العرض (Display)
+    Guest* find(int id)
+    {
+        Node* temp = head;
+        while (temp != nullptr)
+        {
+            if (temp->data.getId() == id)
+            {
+                return &(temp->data);
+            }
+            temp = temp->next;
+        }
+        return nullptr;
+    }
+
+    bool remove(int id)
+    {
+        Node* temp = head;
+        if (temp == nullptr)
+        {
+            return false;
+        }
+
+        if (temp->data.getId() == id)
+        {
+            head = temp->next;
+            delete temp;
+            return true;
+        }
+
+        while (temp->next != nullptr)
+        {
+            if (temp->next->data.getId() == id)
+            {
+                Node* toDelete = temp->next;
+                temp->next = toDelete->next;
+                delete toDelete;
+                return true;
+            }
+            temp = temp->next;
+        }
+        return false;
+    }
+
     void display() const
     {
         Node* temp = head;
@@ -68,7 +107,6 @@ public:
         }
     }
 
-    // Destructor لتنظيف الذاكرة ومنع الـ Memory Leak
     ~GuestList()
     {
         Node* current = head;
