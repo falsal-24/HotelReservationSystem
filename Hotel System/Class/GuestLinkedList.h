@@ -53,7 +53,7 @@ public:
         Node* temp = head;
         while (temp != nullptr)
         {
-            if (temp->data.getId() == id)
+            if (temp->data.getID() == id)
             {
                 return &(temp->data);
             }
@@ -70,7 +70,7 @@ public:
             return false;
         }
 
-        if (temp->data.getId() == id)
+        if (temp->data.getID() == id)
         {
             head = temp->next;
             delete temp;
@@ -79,7 +79,7 @@ public:
 
         while (temp->next != nullptr)
         {
-            if (temp->next->data.getId() == id)
+            if (temp->next->data.getID() == id)
             {
                 Node* toDelete = temp->next;
                 temp->next = toDelete->next;
