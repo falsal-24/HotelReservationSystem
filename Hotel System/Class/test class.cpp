@@ -242,7 +242,7 @@ GuestStack guestStack;
     GuestQueue emptyQueue;
     emptyQueue.dequeue();                        // يطبع Queue is empty
 
-    cout << "\nProgram finished successfully." << endl;
+    cout << "\nProgram finish" << endl;
 
 
     
